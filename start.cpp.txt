@@ -1,13 +1,10 @@
-#include <iostream>     // cout
-#include <conio.h>      // _kbhit and _getch (read keys without Enter)
-#include <windows.h>    // Sleep, colors and cursor position
+#include <iostream>     
+#include <conio.h>      
+#include <windows.h>    
 using namespace std;
-
 const int ROWS = 21;
 const int COLS = 19;
 const int GHOSTS = 3;
-
-// Maze:  # wall   . dot   o power pellet
 const char originalMap[ROWS][COLS + 1] = {
     "###################",
     "#o.......#.......o#",
