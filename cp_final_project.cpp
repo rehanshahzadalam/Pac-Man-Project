@@ -29,4 +29,66 @@ const char originalMap[ROWS][COLS + 1] = {
     "#.................#",
     "###################"
 };
-12345
+// Part 4: Rahman will do this part (Drawing the game)
+// ---------- DRAWING ---------
+// Returns the ghost number at this place, or -1 if no ghost
+int ghostAt(int r, int c)
+{
+    for (int i = 0; i < GHOSTS; i++)
+    {
+        if (ghostRow[i] == r && ghostCol[i] == c)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+void drawGhost(int i)
+{
+    if (ghostScared[i])
+    {
+        setColor(9);
+        cout << "W ";
+    }
+    else
+    {
+        // ghost 0 is cyan, ghost 1 is red, ghost 2 is pink
+        setColor(11 + i);
+        cout << "M ";
+    }
+}
+void drawGame()
+{
+    cursorToTop();
+    setColor(15);
+    cout << "Score: " << score << "   Lives: " << lives << "      \n\n";
+    for (int r = 0; r < ROWS; r++)
+    {
+        for (int c = 0; c < COLS; c++)
+        {
+            int g = ghostAt(r, c);
+            if (g != -1)
+            {
+                drawGhost(g);
+            }
+            else if (r == pacRow && c == pacCol)
+            {
+                setColor(14);
+                cout << "C ";
+            }
+            else if (gameMap[r][c] == '#')
+            {
+                setColor(9);
+                cout << "# ";
+            }
+            else
+            {
+                setColor(15);
+                cout << gameMap[r][c] << " ";
+            }
+        }
+        cout << "\n";
+    }
+    setColor(7);
+    cout << "\nW A S D: Move   P: Pause   Q: Quit\n";
+}
