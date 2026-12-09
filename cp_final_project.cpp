@@ -251,6 +251,44 @@ void movePacman()
  eatDot();
  }
 }
+// Part 8: Rehan will do this part (Collision and power mode)
+// Checks if Pac-Man and a ghost are on the same square
+void checkCollision()
+{
+ for (int i = 0; i < GHOSTS; i++)
+ {
+ if (ghostRow[i] == pacRow && ghostCol[i] == pacCol)
+ {
+ if (ghostScared[i])
+ {
+ score = score + 200;
+ resetGhost(i);
+ }
+ else
+ {
+ lives--;
+ drawGame();
+ Sleep(1000);
+ resetPositions();
+ }
+ }
+ }
+}
+// Counts down power mode
+void updatePower()
+{
+ if (powerTime > 0)
+ {
+ powerTime--;
+ if (powerTime == 0)
+ {
+ for (int i = 0; i < GHOSTS; i++)
+ {
+ ghostScared[i] = false;
+ }
+ }
+ }
+}
 // Part 9: Ibrahim will do this part (Main game loop)
 // ---------- MAIN GAME ----------
 void playGame()
