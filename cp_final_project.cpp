@@ -130,3 +130,38 @@ void drawGame()
     setColor(7);
     cout << "\nW A S D: Move   P: Pause   Q: Quit\n";
 }
+// Part 6: Ibrahim will do this part (Pac-Man eating and moving)
+// Pac-Man eats whatever is on his square
+void eatDot()
+{
+ if (gameMap[pacRow][pacCol] == '.')
+ {
+ score = score + 10;
+ dotsLeft--;
+ }
+ else if (gameMap[pacRow][pacCol] == 'o')
+ {
+ score = score + 50;
+ dotsLeft--;
+ powerTime = 40;
+ for (int i = 0; i < GHOSTS; i++)
+ {
+ ghostScared[i] = true;
+ }
+ }
+ gameMap[pacRow][pacCol] = ' ';
+}
+void movePacman()
+{
+ // Turn only if the new direction is open
+ if (canMove(pacRow, pacCol, wantedDirection))
+ {
+ direction = wantedDirection;
+ }
+ if (canMove(pacRow, pacCol, direction))
+ {
+ pacRow = nextRow(pacRow, direction);
+ pacCol = nextCol(pacCol, direction);
+ eatDot();
+ }
+}
