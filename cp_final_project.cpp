@@ -29,6 +29,51 @@ const char originalMap[ROWS][COLS + 1] = {
     "#.................#",
     "###################"
 };
+// Part 2: Rehan will do this part (Variables and helper functions)
+// ---------- GAME VARIABLES ----------
+char gameMap[ROWS][COLS];
+int pacRow;
+int pacCol;
+char direction; // current direction: w a s d
+char wantedDirection; // last key pressed by the player
+int ghostRow[GHOSTS];
+int ghostCol[GHOSTS];
+char ghostDir[GHOSTS];
+bool ghostScared[GHOSTS];
+int score;
+int lives;
+int dotsLeft;
+int powerTime; // how long power mode will last
+int seed; // used to make random numbers
+bool quitGame;
+// ---------- HELPER FUNCTIONS ----------
+// Gives a random number from 0 to limit - 1
+int randomNumber(int limit)
+{
+ seed = (seed * 25173 + 13849) % 65536;
+ return (seed / 16) % limit;
+}
+// Colors: 7 grey, 9 blue, 11 cyan, 12 red, 13 pink, 14 yellow, 15 white
+void setColor(int color)
+{
+ SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+}
+// Moves the cursor to the top left corner of the screen
+void cursorToTop()
+{
+ COORD position = { 0, 0 };
+ SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), position);
+}
+// Clears the screen by printing spaces over everything
+void clearScreen()
+{
+ cursorToTop();
+ for (int i = 0; i < 35; i++)
+ {
+ cout << " \n";
+ }
+ cursorToTop();
+}
 // Part 3: Ibrahim will do this part (Map loading and reset)
 // ---------- SETUP FUNCTIONS ----------
 // Copies the maze and counts the dots
