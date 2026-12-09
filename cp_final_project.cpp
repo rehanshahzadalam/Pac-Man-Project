@@ -165,3 +165,34 @@ void movePacman()
  eatDot();
  }
 }
+// Part 9: Ibrahim will do this part (Main game loop)
+// ---------- MAIN GAME ----------
+void playGame()
+{
+ score = 0;
+ lives = 3;
+ quitGame = false;
+ loadMap();
+ resetPositions();
+ clearScreen();
+ // The game loop runs again and again until the game ends
+ while (lives > 0 && dotsLeft > 0 && !quitGame)
+ {
+ readInput();
+ movePacman();
+ checkCollision();
+ moveGhosts();
+ checkCollision();
+ updatePower();
+ drawGame();
+ Sleep(200); // controls the speed of the game
+ }
+ clearScreen();
+ setColor(14);
+ if (dotsLeft == 0)
+ cout << "YOU WIN!\n";
+ else
+ cout << "GAME OVER\n";
+ cout << "Your score: " << score << "\n";
+}
+
