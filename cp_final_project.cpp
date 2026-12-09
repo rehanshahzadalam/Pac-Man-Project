@@ -251,6 +251,48 @@ void movePacman()
  eatDot();
  }
 }
+// Part 7: Rahman will do this part (Ghost movement)
+// Direction that leads towards Pac-Man
+char chaseDirection(int i)
+{
+    if (pacRow < ghostRow[i] && canMove(ghostRow[i], ghostCol[i], 'w'))
+        return 'w';
+    if (pacRow > ghostRow[i] && canMove(ghostRow[i], ghostCol[i], 's'))
+        return 's';
+    if (pacCol < ghostCol[i] && canMove(ghostRow[i], ghostCol[i], 'a'))
+        return 'a';
+    if (pacCol > ghostCol[i] && canMove(ghostRow[i], ghostCol[i], 'd'))
+        return 'd';
+    return ghostDir[i];
+}
+void moveGhosts()
+{
+    char allDirections[4] = { 'w', 'a', 's', 'd' };
+    for (int i = 0; i < GHOSTS; i++)
+    {
+        int chance = randomNumber(10);
+        if (chance < 4 && !ghostScared[i])
+        {
+            ghostDir[i] = chaseDirection(i);      // follow Pac-Man
+        }
+        else if (chance > 7)
+        {
+            ghostDir[i] = allDirections[randomNumber(4)];   // random turn
+        }
+        // If there is a wall, pick another direction
+        while (!canMove(ghostRow[i], ghostCol[i], ghostDir[i]))
+        {
+            ghostDir[i] = allDirections[randomNumber(4)];
+        }
+        // Scared ghosts are slower (they move every second turn)
+        if (!ghostScared[i] || powerTime % 2 == 0)
+        {
+            ghostRow[i] = nextRow(ghostRow[i], ghostDir[i]);
+            ghostCol[i] = nextCol(ghostCol[i], ghostDir[i]);
+        }
+    }
+}
+
 // Part 8: Rehan will do this part (Collision and power mode)
 // Checks if Pac-Man and a ghost are on the same square
 void checkCollision()
