@@ -29,6 +29,44 @@ const char originalMap[ROWS][COLS + 1] = {
     "#.................#",
     "###################"
 };
+// Part 3: Ibrahim will do this part (Map loading and reset)
+// ---------- SETUP FUNCTIONS ----------
+// Copies the maze and counts the dots
+void loadMap()
+{
+ dotsLeft = 0;
+ for (int r = 0; r < ROWS; r++)
+ {
+ for (int c = 0; c < COLS; c++)
+ {
+ gameMap[r][c] = originalMap[r][c];
+ if (gameMap[r][c] == '.' || gameMap[r][c] == 'o')
+ {
+ dotsLeft++;
+ }
+ }
+ }
+}
+// Sends one ghost to its starting place
+void resetGhost(int i)
+{
+ ghostRow[i] = 7;
+ ghostCol[i] = 7 + i * 2; // columns 7, 9 and 11
+ ghostDir[i] = 'a';
+ ghostScared[i] = false;
+}
+void resetPositions()
+{
+ pacRow = 15;
+ pacCol = 9;
+ direction = 'a';
+ wantedDirection = 'a';
+ powerTime = 0;
+ for (int i = 0; i < GHOSTS; i++)
+ {
+ resetGhost(i);
+ }
+}
 // Part 4: Rahman will do this part (Drawing the game)
 // ---------- DRAWING ---------
 // Returns the ghost number at this place, or -1 if no ghost
