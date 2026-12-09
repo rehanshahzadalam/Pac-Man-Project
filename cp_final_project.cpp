@@ -361,4 +361,25 @@ void playGame()
  cout << "GAME OVER\n";
  cout << "Your score: " << score << "\n";
 }
-
+// Part 10: Rahman will do this part (Main function)
+int main()
+{
+}
+    seed = GetTickCount() % 65536;   // different game every time
+    char choice = 'y';
+    clearScreen();
+    setColor(14);
+    cout << "===== PAC-MAN =====\n\n";
+    setColor(15);
+    cout << "C = You        M = Ghost      W = Scared ghost\n";
+    cout << ". = 10 points  o = Power pellet (eat ghosts)\n\n";
+    cout << "Press any key to start...";
+    _getch();
+    while (choice == 'y')
+    {
+        playGame();
+        cout << "\nPlay again? (y/n): ";
+        choice = _getch();
+    }
+    setColor(7);
+    return 0
