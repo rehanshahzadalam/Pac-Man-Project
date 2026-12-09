@@ -175,6 +175,47 @@ void drawGame()
     setColor(7);
     cout << "\nW A S D: Move   P: Pause   Q: Quit\n";
 }
+// Part 5: Rehan will do this part (Keyboard input and direction checks)
+// ---------- INPUT ----------
+void readInput()
+{
+ if (_kbhit()) // true if a key was pressed
+ {
+ char key = _getch();
+ if (key == 'w' || key == 'a' || key == 's' || key == 'd')
+ {
+ wantedDirection = key;
+ }
+ else if (key == 'q')
+ {
+ quitGame = true;
+ }
+ else if (key == 'p')
+ {
+ _getch(); // wait until any key is pressed
+ }
+ }
+}
+// ---------- MOVEMENT ----------
+// Finds the next row in the given direction
+int nextRow(int r, char dir)
+{
+ if (dir == 'w') return r - 1;
+ if (dir == 's') return r + 1;
+ return r;
+}
+// Finds the next column in the given direction
+int nextCol(int c, char dir)
+{
+ if (dir == 'a') return c - 1;
+ if (dir == 'd') return c + 1;
+ return c;
+}
+// True if there is no wall in that direction
+bool canMove(int r, int c, char dir)
+{
+ return gameMap[nextRow(r, dir)][nextCol(c, dir)] != '#';
+}
 // Part 6: Ibrahim will do this part (Pac-Man eating and moving)
 // Pac-Man eats whatever is on his square
 void eatDot()
