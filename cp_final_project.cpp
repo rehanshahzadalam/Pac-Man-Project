@@ -29,8 +29,7 @@ const char originalMap[ROWS][COLS + 1] = {
     "#.................#",
     "###################"
 };
-// Part 2: Rehan will do this part (Variables and helper functions)
-// ---------- GAME VARIABLES ----------
+// Part 2: Rehan
 char gameMap[ROWS][COLS];
 int pacRow;
 int pacCol;
@@ -43,28 +42,25 @@ bool ghostScared[GHOSTS];
 int score;
 int lives;
 int dotsLeft;
-int powerTime; // how long power mode will last
-int seed; // used to make random numbers
+int powerTime; 
+int seed;
 bool quitGame;
-// ---------- HELPER FUNCTIONS ----------
-// Gives a random number from 0 to limit - 1
+
 int randomNumber(int limit)
 {
  seed = (seed * 25173 + 13849) % 65536;
  return (seed / 16) % limit;
 }
-// Colors: 7 grey, 9 blue, 11 cyan, 12 red, 13 pink, 14 yellow, 15 white
 void setColor(int color)
 {
  SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
-// Moves the cursor to the top left corner of the screen
+
 void cursorToTop()
 {
  COORD position = { 0, 0 };
  SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), position);
 }
-// Clears the screen by printing spaces over everything
 void clearScreen()
 {
  cursorToTop();
@@ -74,9 +70,7 @@ void clearScreen()
  }
  cursorToTop();
 }
-// Part 3: Ibrahim will do this part (Map loading and reset)
-// ---------- SETUP FUNCTIONS ----------
-// Copies the maze and counts the dots
+// Part 3: Ibrahim 
 void loadMap()
 {
  dotsLeft = 0;
@@ -92,7 +86,7 @@ void loadMap()
  }
  }
 }
-// Sends one ghost to its starting place
+
 void resetGhost(int i)
 {
  ghostRow[i] = 7;
@@ -112,9 +106,7 @@ void resetPositions()
  resetGhost(i);
  }
 }
-// Part 4: Rahman will do this part (Drawing the game)
-// ---------- DRAWING ---------
-// Returns the ghost number at this place, or -1 if no ghost
+// Part 4: Rahman 
 int ghostAt(int r, int c)
 {
     for (int i = 0; i < GHOSTS; i++)
@@ -135,7 +127,6 @@ void drawGhost(int i)
     }
     else
     {
-        // ghost 0 is cyan, ghost 1 is red, ghost 2 is pink
         setColor(11 + i);
         cout << "M ";
     }
@@ -175,11 +166,10 @@ void drawGame()
     setColor(7);
     cout << "\nW A S D: Move   P: Pause   Q: Quit\n";
 }
-// Part 5: Rehan will do this part (Keyboard input and direction checks)
-// ---------- INPUT ----------
+// Part 5: Rehan
 void readInput()
 {
- if (_kbhit()) // true if a key was pressed
+ if (_kbhit()) 
  {
  char key = _getch();
  if (key == 'w' || key == 'a' || key == 's' || key == 'd')
@@ -192,32 +182,30 @@ void readInput()
  }
  else if (key == 'p')
  {
- _getch(); // wait until any key is pressed
+ _getch(); 
  }
  }
 }
-// ---------- MOVEMENT ----------
-// Finds the next row in the given direction
+// MOVEMENT
 int nextRow(int r, char dir)
 {
  if (dir == 'w') return r - 1;
  if (dir == 's') return r + 1;
  return r;
 }
-// Finds the next column in the given direction
+
 int nextCol(int c, char dir)
 {
  if (dir == 'a') return c - 1;
  if (dir == 'd') return c + 1;
  return c;
 }
-// True if there is no wall in that direction
+
 bool canMove(int r, int c, char dir)
 {
  return gameMap[nextRow(r, dir)][nextCol(c, dir)] != '#';
 }
-// Part 6: Ibrahim will do this part (Pac-Man eating and moving)
-// Pac-Man eats whatever is on his square
+// Part 6: Ibrahim 
 void eatDot()
 {
  if (gameMap[pacRow][pacCol] == '.')
@@ -239,7 +227,6 @@ void eatDot()
 }
 void movePacman()
 {
- // Turn only if the new direction is open
  if (canMove(pacRow, pacCol, wantedDirection))
  {
  direction = wantedDirection;
@@ -251,8 +238,7 @@ void movePacman()
  eatDot();
  }
 }
-// Part 7: Rahman will do this part (Ghost movement)
-// Direction that leads towards Pac-Man
+// Part 7: Rahman 
 char chaseDirection(int i)
 {
     if (pacRow < ghostRow[i] && canMove(ghostRow[i], ghostCol[i], 'w'))
@@ -273,18 +259,16 @@ void moveGhosts()
         int chance = randomNumber(10);
         if (chance < 4 && !ghostScared[i])
         {
-            ghostDir[i] = chaseDirection(i);      // follow Pac-Man
+            ghostDir[i] = chaseDirection(i);     
         }
         else if (chance > 7)
         {
-            ghostDir[i] = allDirections[randomNumber(4)];   // random turn
+            ghostDir[i] = allDirections[randomNumber(4)];   
         }
-        // If there is a wall, pick another direction
         while (!canMove(ghostRow[i], ghostCol[i], ghostDir[i]))
         {
             ghostDir[i] = allDirections[randomNumber(4)];
         }
-        // Scared ghosts are slower (they move every second turn)
         if (!ghostScared[i] || powerTime % 2 == 0)
         {
             ghostRow[i] = nextRow(ghostRow[i], ghostDir[i]);
@@ -293,8 +277,7 @@ void moveGhosts()
     }
 }
 
-// Part 8: Rehan will do this part (Collision and power mode)
-// Checks if Pac-Man and a ghost are on the same square
+// Part 8: Rehan 
 void checkCollision()
 {
  for (int i = 0; i < GHOSTS; i++)
@@ -331,8 +314,8 @@ void updatePower()
  }
  }
 }
-// Part 9: Ibrahim will do this part (Main game loop)
-// ---------- MAIN GAME ----------
+// Part 9: Ibrahim 
+// MAIN GAME 
 void playGame()
 {
  score = 0;
@@ -341,7 +324,6 @@ void playGame()
  loadMap();
  resetPositions();
  clearScreen();
- // The game loop runs again and again until the game ends
  while (lives > 0 && dotsLeft > 0 && !quitGame)
  {
  readInput();
@@ -351,7 +333,7 @@ void playGame()
  checkCollision();
  updatePower();
  drawGame();
- Sleep(200); // controls the speed of the game
+ Sleep(200); 
  }
  clearScreen();
  setColor(14);
@@ -361,11 +343,11 @@ void playGame()
  cout << "GAME OVER\n";
  cout << "Your score: " << score << "\n";
 }
-// Part 10: Rahman will do this part (Main function)
+// Part 10: Rahman 
 int main()
 {
 }
-    seed = GetTickCount() % 65536;   // different game every time
+    seed = GetTickCount() % 65536;   
     char choice = 'y';
     clearScreen();
     setColor(14);
