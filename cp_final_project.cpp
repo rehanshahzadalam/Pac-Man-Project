@@ -346,7 +346,6 @@ void playGame()
 // Part 10: Rahman 
 int main()
 {
-}
     seed = GetTickCount() % 65536;   
     char choice = 'y';
     clearScreen();
@@ -364,4 +363,5 @@ int main()
         choice = _getch();
     }
     setColor(7);
-    return 0
+    return 0;
+}
