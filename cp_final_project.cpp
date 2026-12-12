@@ -2,7 +2,6 @@
 #include <conio.h>      
 #include <windows.h>    
 using namespace std;
-
 const int ROWS = 21;
 const int COLS = 19;
 const int GHOSTS = 3;
@@ -29,7 +28,7 @@ const char originalMap[ROWS][COLS + 1] = {
     "#.................#",
     "###################"
 };
-// Part 2: Rehan
+// Rehan
 char gameMap[ROWS][COLS];
 int pacRow;
 int pacCol;
@@ -70,7 +69,7 @@ void clearScreen()
  }
  cursorToTop();
 }
-// Part 3: Ibrahim 
+// Ibrahim 
 void loadMap()
 {
  dotsLeft = 0;
@@ -106,7 +105,7 @@ void resetPositions()
  resetGhost(i);
  }
 }
-// Part 4: Rahman 
+// Rahman 
 int ghostAt(int r, int c)
 {
     for (int i = 0; i < GHOSTS; i++)
@@ -166,7 +165,7 @@ void drawGame()
     setColor(7);
     cout << "\nW A S D: Move   P: Pause   Q: Quit\n";
 }
-// Part 5: Rehan
+// Rehan
 void readInput()
 {
  if (_kbhit()) 
@@ -186,7 +185,7 @@ void readInput()
  }
  }
 }
-// MOVEMENT
+// MOove krna k liya
 int nextRow(int r, char dir)
 {
  if (dir == 'w') return r - 1;
@@ -205,7 +204,7 @@ bool canMove(int r, int c, char dir)
 {
  return gameMap[nextRow(r, dir)][nextCol(c, dir)] != '#';
 }
-// Part 6: Ibrahim 
+// Ibrahim 
 void eatDot()
 {
  if (gameMap[pacRow][pacCol] == '.')
@@ -238,7 +237,7 @@ void movePacman()
  eatDot();
  }
 }
-// Part 7: Rahman 
+// Rahman 
 char chaseDirection(int i)
 {
     if (pacRow < ghostRow[i] && canMove(ghostRow[i], ghostCol[i], 'w'))
@@ -277,7 +276,7 @@ void moveGhosts()
     }
 }
 
-// Part 8: Rehan 
+// Rehan 
 void checkCollision()
 {
  for (int i = 0; i < GHOSTS; i++)
@@ -314,7 +313,7 @@ void updatePower()
  }
  }
 }
-// Part 9: Ibrahim 
+// Ibrahim 
 // MAIN GAME 
 void playGame()
 {
@@ -343,7 +342,7 @@ void playGame()
  cout << "GAME OVER\n";
  cout << "Your score: " << score << "\n";
 }
-// Part 10: Rahman 
+// Rahman 
 int main()
 {
     seed = GetTickCount() % 65536;   
