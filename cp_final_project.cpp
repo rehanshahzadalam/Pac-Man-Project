@@ -33,8 +33,8 @@ const char originalMap[ROWS][COLS + 1] = {
 char gameMap[ROWS][COLS];
 int pacRow;
 int pacCol;
-char direction; // current direction: w a s d
-char wantedDirection; // last key pressed by the player
+char direction; 
+char wantedDirection; 
 int ghostRow[GHOSTS];
 int ghostCol[GHOSTS];
 char ghostDir[GHOSTS];
@@ -90,7 +90,7 @@ void loadMap()
 void resetGhost(int i)
 {
  ghostRow[i] = 7;
- ghostCol[i] = 7 + i * 2; // columns 7, 9 and 11
+ ghostCol[i] = 7 + i * 2;
  ghostDir[i] = 'a';
  ghostScared[i] = false;
 }
@@ -299,7 +299,7 @@ void checkCollision()
  }
  }
 }
-// Counts down power mode
+
 void updatePower()
 {
  if (powerTime > 0)
