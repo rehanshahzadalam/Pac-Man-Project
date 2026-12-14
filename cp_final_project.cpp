@@ -1,4 +1,5 @@
-#include <iostream>    
+#include <iostream>   
+#include<fstream>
 #include <conio.h>      
 #include <windows.h>    
 using namespace std;
@@ -313,6 +314,23 @@ void updatePower()
  }
  }
 }
+//file handeling part ha idher
+int loadHighScore()
+{
+ int best = 0;
+ ifstream file("highscore.txt");
+ if (file)
+ {
+ file >> best;
+ }
+ return best;
+}
+
+void saveHighScore(int newScore)
+{
+ ofstream file("highscore.txt");
+ file << newScore;
+}
 // Ibrahim 
 // MAIN GAME 
 void playGame()
@@ -341,6 +359,17 @@ void playGame()
  else
  cout << "GAME OVER\n";
  cout << "Your score: " << score << "\n";
+    //file handeling start
+    int best = loadHighScore();
+ if (score > best)
+ {
+ saveHighScore(score);
+ cout << "NEW HIGH SCORE!\n";
+ }
+ else
+ {
+ cout << "High score: " << best << "\n";
+ }
 }
 // Rahman 
 int main()
