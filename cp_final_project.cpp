@@ -29,7 +29,6 @@ const char originalMap[ROWS][COLS + 1] = {
     "#.................#",
     "###################"
 };
-// Rehan
 char gameMap[ROWS][COLS];
 int pacRow;
 int pacCol;
@@ -70,7 +69,6 @@ void clearScreen()
  }
  cursorToTop();
 }
-// Ibrahim 
 void loadMap()
 {
  dotsLeft = 0;
@@ -106,7 +104,7 @@ void resetPositions()
  resetGhost(i);
  }
 }
-// Rahman 
+
 int ghostAt(int r, int c)
 {
     for (int i = 0; i < GHOSTS; i++)
@@ -166,7 +164,7 @@ void drawGame()
     setColor(7);
     cout << "\nW A S D: Move   P: Pause   Q: Quit\n";
 }
-// Rehan
+
 void readInput()
 {
  if (_kbhit()) 
@@ -205,7 +203,7 @@ bool canMove(int r, int c, char dir)
 {
  return gameMap[nextRow(r, dir)][nextCol(c, dir)] != '#';
 }
-// Ibrahim 
+
 void eatDot()
 {
  if (gameMap[pacRow][pacCol] == '.')
@@ -238,7 +236,7 @@ void movePacman()
  eatDot();
  }
 }
-// Rahman 
+
 char chaseDirection(int i)
 {
     if (pacRow < ghostRow[i] && canMove(ghostRow[i], ghostCol[i], 'w'))
@@ -277,7 +275,7 @@ void moveGhosts()
     }
 }
 
-// Rehan 
+
 void checkCollision()
 {
  for (int i = 0; i < GHOSTS; i++)
@@ -331,7 +329,7 @@ void saveHighScore(int newScore)
  ofstream file("highscore.txt");
  file << newScore;
 }
-// Ibrahim 
+
 // MAIN GAME 
 void playGame()
 {
@@ -371,7 +369,7 @@ void playGame()
  cout << "High score: " << best << "\n";
  }
 }
-// Rahman 
+// main function
 int main()
 {
     seed = GetTickCount() % 65536;   
